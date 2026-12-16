@@ -18,6 +18,13 @@ android {
     }
 
     signingConfigs {
+        // Khóa ký cố định: bản mới cài đè được lên bản cũ (không phải gỡ app)
+        debug {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
         release {
             if (ks.exists()) {
                 storeFile ks
