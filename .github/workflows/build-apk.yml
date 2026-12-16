@@ -56,6 +56,11 @@ jobs:
             echo "Không có keystore: build bản debug (vẫn cài được)"
           fi
 
+      - name: Chèn khóa kích hoạt
+        env:
+          PUB: ${{ secrets.UNLOCK_PUBKEY }}
+          PUB_DEFAULT: ""
+        run: bash "$GITHUB_WORKSPACE/tools/unlock/inject.sh"
       - name: Build APK release (đã ký)
         if: env.SIGNED == '1'
         env:
@@ -64,6 +69,11 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
+      - name: Chèn khóa kích hoạt
+        env:
+          PUB: ${{ secrets.UNLOCK_PUBKEY }}
+          PUB_DEFAULT: ""
+        run: bash "$GITHUB_WORKSPACE/tools/unlock/inject.sh"
       - name: Build APK debug
         if: env.SIGNED != '1'
         run: gradle assembleDebug --no-daemon --stacktrace
